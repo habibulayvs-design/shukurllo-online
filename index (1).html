@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Shukurllo · Elektronika 3D</title>
+<meta name="description" content="Radioelektronikani 3D detallar bilan o’rganing: kondensator, rezistor, LED, LM386 va real loyihalar.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080d18">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔌</text></svg>">
+<style>
+:root{--bg:#f5f7fb;--card:#fff;--fg:#0e1420;--mut:#5a6578;--bd:#dde2ec;--ac:#0f9d6c;--onac:#fff;--glow:rgba(15,157,108,.12);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#080d18;--card:#111a2b;--fg:#f2f5fa;--mut:#9aa6bb;--bd:#223048;--ac:#6ee7b7;--onac:#06281c;--glow:rgba(110,231,183,.13)}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.55;
+background-image:radial-gradient(900px 500px at 80% -100px,var(--glow),transparent),linear-gradient(var(--bd) 1px,transparent 1px),linear-gradient(90deg,var(--bd) 1px,transparent 1px);background-size:auto,48px 48px,48px 48px;background-attachment:fixed}
+.w{max-width:1080px;margin:0 auto;padding:0 20px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0}
+.logo{font-weight:800;font-size:22px;letter-spacing:-.5px;color:var(--fg);text-decoration:none}
+.logo i{color:var(--ac);font-style:normal}
+nav{display:flex;align-items:center;gap:16px}
+nav a{color:var(--mut);text-decoration:none;font-size:14px}
+nav a:hover{color:var(--fg)}
+.lang{display:flex;gap:4px}
+.lang button{padding:6px 9px;font-size:12px;font-weight:600;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--fg);cursor:pointer}
+.lang button.on{background:var(--ac);border-color:var(--ac);color:var(--onac)}
+.hero{padding:28px 0 20px}
+.badge{display:inline-block;padding:6px 14px;border:1px solid var(--bd);border-radius:99px;font-size:13px;color:var(--mut);background:var(--card)}
+h1{font-size:clamp(36px,9vw,68px);line-height:1.05;letter-spacing:-1.5px;margin:18px 0 14px}
+h1 span{color:var(--ac)}
+.lead{font-size:clamp(16px,2.4vw,19px);color:var(--mut);max-width:560px;margin:0 0 22px}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-block;padding:14px 22px;border-radius:14px;font-weight:700;font-size:15px;text-decoration:none;border:1px solid var(--bd);color:var(--fg);background:var(--card)}
+.btn.p{background:var(--ac);border-color:var(--ac);color:var(--onac)}
+.stage{margin:26px 0 8px;border:1px solid var(--bd);border-radius:22px;overflow:hidden;background:var(--card)}
+.stage iframe{display:block;width:100%;height:min(78vh,620px);border:0}
+.hint{text-align:center;color:var(--mut);font-size:13px;margin:8px 0 0}
+section{padding:46px 0 6px}
+h2{font-size:clamp(24px,5vw,34px);letter-spacing:-.8px;margin:0 0 6px}
+.sub{color:var(--mut);margin:0 0 22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:20px;text-decoration:none;color:var(--fg);display:block}
+a.card:hover{border-color:var(--ac)}
+.card h3{margin:10px 0 0;font-size:17px}
+.card p{margin:6px 0 0;color:var(--mut);font-size:14px}
+.ico{font-size:30px}
+.chip{display:inline-block;margin-top:12px;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:700;background:var(--glow);color:var(--ac)}
+.chip.s{background:transparent;border:1px solid var(--bd);color:var(--mut)}
+.num{width:34px;height:34px;border-radius:10px;background:var(--ac);color:var(--onac);display:flex;align-items:center;justify-content:center;font-weight:800}
+footer{margin-top:50px;padding:24px 0 30px;border-top:1px solid var(--bd);color:var(--mut);font-size:14px;text-align:center}
+@media (max-width:560px){nav a{display:none}}
+</style>
+</head>
+<body>
+<div class="w">
+<header>
+ <a class="logo" href="#">Shukurllo<i>.</i></a>
+ <nav><a href="#parts" data-i="n1"></a><a href="#projects" data-i="n2"></a><a href="#contact" data-i="n3"></a>
+ <div class="lang" id="lg"></div></nav>
+</header>
+
+<div class="hero">
+ <span class="badge" data-i="badge"></span>
+ <h1><span data-i="h1a"></span> <span data-i="h1b" style="color:var(--fg)"></span></h1>
+ <p class="lead" data-i="lead"></p>
+ <div class="btns"><a class="btn p" href="#parts" data-i="cta1"></a><a class="btn" href="https://t.me/shukurllodev" data-i="cta2"></a></div>
+ <div class="stage"><iframe id="fr" src="kondensator-3d.html" title="3D" loading="lazy"></iframe></div>
+ <p class="hint" data-i="hint"></p>
+</div>
+
+<section id="parts">
+ <h2 data-i="s1"></h2><p class="sub" data-i="s1p"></p>
+ <div class="grid">
+  <a class="card" href="kondensator-3d.html"><div class="ico">🔋</div><h3 data-i="c1"></h3><span class="chip" data-i="ready"></span></a>
+  <div class="card"><div class="ico">〰️</div><h3 data-i="c2"></h3><span class="chip s" data-i="soon"></span></div>
+  <div class="card"><div class="ico">💡</div><h3 data-i="c3"></h3><span class="chip s" data-i="soon"></span></div>
+  <div class="card"><div class="ico">🧠</div><h3 data-i="c4"></h3><span class="chip s" data-i="soon"></span></div>
+ </div>
+</section>
+
+<section id="projects">
+ <h2 data-i="s2"></h2><p class="sub" data-i="s2p"></p>
+ <div class="grid">
+  <div class="card"><div class="ico">🔊</div><h3 data-i="p1"></h3><span class="chip s" data-i="soon"></span></div>
+  <div class="card"><div class="ico">✨</div><h3 data-i="p2"></h3><span class="chip s" data-i="soon"></span></div>
+  <div class="card"><div class="ico">🌙</div><h3 data-i="p3"></h3><span class="chip s" data-i="soon"></span></div>
+  <div class="card"><div class="ico">📻</div><h3 data-i="p4"></h3><span class="chip s" data-i="soon"></span></div>
+ </div>
+</section>
+
+<section>
+ <h2 data-i="s3"></h2><p class="sub"></p>
+ <div class="grid">
+  <div class="card"><div class="num">1</div><h3 data-i="st1"></h3><p data-i="st1p"></p></div>
+  <div class="card"><div class="num">2</div><h3 data-i="st2"></h3><p data-i="st2p"></p></div>
+  <div class="card"><div class="num">3</div><h3 data-i="st3"></h3><p data-i="st3p"></p></div>
+ </div>
+</section>
+
+<section id="contact">
+ <h2 data-i="s4"></h2><p class="sub" data-i="s4p"></p>
+ <div class="btns"><a class="btn p" href="https://www.instagram.com/shukurllo.dev">Instagram</a><a class="btn" href="https://t.me/shukurllodev">Telegram</a></div>
+</section>
+
+<footer>© 2026 Shukurllo<span style="color:var(--ac)">.</span></footer>
+</div>
+
+<script>
+const T={
+uz:{n1:"3D detallar",n2:"Loyihalar",n3:"Aloqa",badge:"Radioelektronika · 3D",h1a:"Elektronikani",h1b:"ko’rib o’rganing",
+lead:"Haqiqiyga o’xshash 3D detallar: aylantiring, ichiga qarang, ulanishini o’rganing. Oddiy so’zlar bilan, noldan boshlab.",
+cta1:"3D detallarni ko’rish",cta2:"Telegram kanal",hint:"Barmoq bilan aylantiring · ikki barmoq bilan yaqinlashtiring",
+s1:"3D detallar kutubxonasi",s1p:"Har bir detal real o’lcham va ko’rinishda yasalgan.",c1:"Elektrolit kondensator",c2:"Rezistor",c3:"LED",c4:"LM386 mikrosxema",ready:"Tayyor",soon:"Tez orada",
+s2:"Loyihalar",s2p:"Detalni ko’rdingiz, endi uni ulab ishlating.",p1:"Mini kuchaytirgich",p2:"LED miltillagich",p3:"Qorong’ida yonadigan chiroq",p4:"Oddiy detektor radio",
+s3:"Qanday ishlaydi",st1:"Ko’ring",st1p:"Detalni 3D da aylantiring va nima ekanini tushuning.",st2:"Ulang",st2p:"Sxema bo’yicha qadamma-qadam ulashni o’rganing.",st3:"Yig’ing",st3p:"Real detallardan o’z loyihangizni yig’ing.",
+s4:"Aloqa",s4p:"Yangi detallar va loyihalar har kuni Instagram va Telegramda."},
+ru:{n1:"3D-детали",n2:"Проекты",n3:"Контакты",badge:"Радиоэлектроника · 3D",h1a:"Учите электронику,",h1b:"видя детали",
+lead:"Реалистичные 3D-детали: вращайте, смотрите внутрь, изучайте подключение. Простыми словами и с нуля.",
+cta1:"Смотреть 3D-детали",cta2:"Telegram-канал",hint:"Вращайте одним пальцем · масштаб двумя пальцами",
+s1:"Библиотека 3D-деталей",s1p:"Каждая деталь сделана в реальных размерах и виде.",c1:"Электролитический конденсатор",c2:"Резистор",c3:"Светодиод",c4:"Микросхема LM386",ready:"Готово",soon:"Скоро",
+s2:"Проекты",s2p:"Вы увидели деталь — теперь подключите и запустите её.",p1:"Мини-усилитель",p2:"Мигалка на светодиоде",p3:"Ночник с датчиком света",p4:"Простой детекторный радиоприёмник",
+s3:"Как это работает",st1:"Смотрите",st1p:"Вращайте деталь в 3D и поймите, что это.",st2:"Подключайте",st2p:"Изучайте подключение по схеме шаг за шагом.",st3:"Собирайте",st3p:"Соберите свой проект из реальных деталей.",
+s4:"Контакты",s4p:"Новые детали и проекты каждый день в Instagram и Telegram."},
+en:{n1:"3D parts",n2:"Projects",n3:"Contact",badge:"Electronics · 3D",h1a:"Learn electronics",h1b:"by seeing it",
+lead:"Realistic 3D parts: rotate them, look closely, learn how to connect them. In plain words, from zero.",
+cta1:"Explore 3D parts",cta2:"Telegram channel",hint:"Drag to rotate · pinch to zoom",
+s1:"3D parts library",s1p:"Every part is built in real size and appearance.",c1:"Electrolytic capacitor",c2:"Resistor",c3:"LED",c4:"LM386 chip",ready:"Ready",soon:"Coming soon",
+s2:"Projects",s2p:"You have seen the part, now wire it up and make it work.",p1:"Mini amplifier",p2:"LED blinker",p3:"Night light",p4:"Simple crystal radio",
+s3:"How it works",st1:"Look",st1p:"Rotate the part in 3D and understand what it is.",st2:"Connect",st2p:"Learn wiring step by step from the schematic.",st3:"Build",st3p:"Build your own project from real parts.",
+s4:"Contact",s4p:"New parts and projects every day on Instagram and Telegram."}
+};
+const K=["uz","ru","en"],lg=document.getElementById("lg");
+let lang="uz";
+try{const s=localStorage.getItem("lang");if(s&&T[s])lang=s;else{const n=(navigator.language||"").slice(0,2);if(T[n])lang=n}}catch(e){}
+K.forEach(k=>{const b=document.createElement("button");b.textContent=k.toUpperCase();
+ b.onclick=()=>{lang=k;try{localStorage.setItem("lang",k)}catch(e){}apply(true)};lg.appendChild(b)});
+function apply(reload){
+ const L=T[lang];document.documentElement.lang=lang;
+ document.querySelectorAll("[data-i]").forEach(e=>{e.textContent=L[e.dataset.i]});
+ [...lg.children].forEach((b,i)=>b.classList.toggle("on",K[i]===lang));
+ if(reload){try{document.getElementById("fr").contentWindow.location.reload()}catch(e){}}
+}
+apply(false);
+</script>
+</body>
+</html>

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Elektrolit kondensator · 3D</title>
+<meta name="claude:search" content="Elektrolit kondensator (220 µF, 25 V, radial) ning realistik interaktiv 3D modeli: alyuminiy korpus, ko’k PVX g’ilof, minus chiziq, K-klapan va tunuka oyoqlar. Aylantirish, yaqinlashtirish va qutblarni ko’rsatish mumkin.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#eceef2;--fg:#16181d;--mut:#586070;--btn:#fff;--bd:#cfd3da;--ac:#e5322d;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#101216;--fg:#f1f2f4;--mut:#a2a9b6;--btn:#1b1e25;--bd:#333845}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#101216;--fg:#f1f2f4;--mut:#a2a9b6;--btn:#1b1e25;--bd:#333845}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 16px 8px}h1{font-size:16px;margin:0}#lang{display:flex;gap:6px}#lang button{padding:6px 10px;font-size:13px}
+#tabs{display:flex;gap:8px;padding:0 16px 8px;overflow-x:auto;flex:none}
+button{padding:10px 14px;border-radius:12px;border:1px solid var(--bd);background:var(--btn);color:var(--fg);font-size:14px;white-space:nowrap}
+button.on{background:var(--ac);border-color:var(--ac);color:#fff}
+#v{flex:1;min-height:0;touch-action:none}
+canvas{display:block;width:100%;height:100%}
+#info{padding:4px 16px 8px;flex:none}
+#info b{font-size:15px}
+#info p{margin:4px 0 0;font-size:13px;line-height:1.45;color:var(--mut)}
+.bar{display:flex;gap:8px;padding:4px 16px 14px;flex:none}
+.bar button{flex:1}
+</style>
+</head>
+<body>
+<div class="top"><h1>Elektrolit kondensator · 3D</h1><div id="lang"></div></div>
+<div id="tabs"></div>
+<div id="v"></div>
+<div id="info"><b>220 µF, 25 V (radial, Ø8 × 11,5 mm)</b>
+<p>Zaryad saqlaydi va shovqinni tekislaydi. Chiziqli tomon = minus, uzun oyoq = plyus. Teskari ulansa qizib, tepadagi K-klapan orqali yorilishi mumkin. Namunaviy o’lchamlar: oyoqlar oralig’i 3,5 mm, oyoq Ø0,5 mm.</p></div>
+<div class="bar"><button id="b1" class="on">Avto-aylanish</button><button id="b2">Izohlar</button></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const box=document.getElementById('v');
+const R=new THREE.WebGLRenderer({antialias:true,alpha:true});
+R.setPixelRatio(Math.min(devicePixelRatio,2));
+R.outputEncoding=THREE.sRGBEncoding;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.05;
+box.appendChild(R.domElement);
+const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(35,1,0.1,300);
+
+/* studiya muhiti (aks va yorug'lik) */
+(function(){
+ const e=new THREE.Scene(),gc=document.createElement('canvas');gc.width=4;gc.height=256;
+ const q=gc.getContext('2d'),gr=q.createLinearGradient(0,0,0,256);
+ gr.addColorStop(0,'#cfd6e2');gr.addColorStop(0.5,'#7a808c');gr.addColorStop(1,'#1d2027');q.fillStyle=gr;q.fillRect(0,0,4,256);
+ const gt=new THREE.CanvasTexture(gc);gt.encoding=THREE.sRGBEncoding;
+ e.add(new THREE.Mesh(new THREE.SphereGeometry(50,32,16),new THREE.MeshBasicMaterial({map:gt,side:THREE.BackSide})));
+ const sb=(w,h,p,i)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:new THREE.Color(i,i,i),side:THREE.DoubleSide}));m.position.set(p[0],p[1],p[2]);m.lookAt(0,0,0);e.add(m)};
+ sb(30,20,[25,30,25],6);sb(14,40,[-35,5,15],2.5);sb(50,6,[0,10,-40],4);sb(20,10,[0,-30,30],0.8);
+ const pm=new THREE.PMREMGenerator(R);S.environment=pm.fromScene(e,0.02).texture;
+})();
+
+const G=new THREE.Group();
+function tex(w,h,fn){const c=document.createElement('canvas');c.width=w;c.height=h;fn(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.anisotropy=8;return t}
+const lathe=(pts,m)=>new THREE.Mesh(new THREE.LatheGeometry(pts.map(p=>new THREE.Vector2(p[0],p[1])),96),m);
+
+/* g'ilof teksturasi: aylana 25,1 mm × balandlik 10,4 mm */
+const st=tex(2048,848,(x,w,h)=>{
+ x.fillStyle='#12317f';x.fillRect(0,0,w,h);
+ const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'rgba(255,255,255,0.05)');g.addColorStop(1,'rgba(0,0,0,0.12)');x.fillStyle=g;x.fillRect(0,0,w,h);
+ x.fillStyle='#d3dae6';x.fillRect(0,0,205,h);x.fillRect(w-205,0,205,h);
+ x.fillStyle='#14181f';
+ for(let i=0;i<6;i++){const y=60+i*135;[[102],[w-102]].forEach(([cx])=>{x.beginPath();x.roundRect?x.roundRect(cx-44,y-9,88,18,9):x.rect(cx-44,y-9,88,18);x.fill()})}
+ x.fillStyle='#eef1f7';x.textAlign='center';x.textBaseline='middle';
+ x.font='bold 190px Arial, sans-serif';x.fillText('220µF',1180,250);
+ x.font='bold 150px Arial, sans-serif';x.fillText('25V',950,470);
+ x.font='bold 100px Arial, sans-serif';x.fillText('105°C',1450,480);
+ x.font='60px Arial, sans-serif';x.fillStyle='#aab6d0';x.fillText('LOW ESR  ·  RADIAL',1180,690);
+});
+const blue=0x12317f;
+const SL=new THREE.MeshPhysicalMaterial({map:st,roughness:0.42,clearcoat:0.6,clearcoatRoughness:0.22});
+const LIP=new THREE.MeshPhysicalMaterial({color:blue,roughness:0.42,clearcoat:0.6,clearcoatRoughness:0.22,side:THREE.DoubleSide});
+const AL=new THREE.MeshStandardMaterial({color:0xc6cad1,metalness:1,roughness:0.3,side:THREE.DoubleSide});
+const TIN=new THREE.MeshStandardMaterial({color:0xe2e5e9,metalness:1,roughness:0.32});
+const RUB=new THREE.MeshStandardMaterial({color:0x0e0e0f,roughness:0.85});
+const SCORE=new THREE.MeshStandardMaterial({color:0x666b73,metalness:0.9,roughness:0.55});
+
+const sleeve=new THREE.Mesh(new THREE.CylinderGeometry(4,4,10.4,128,1,true),SL);sleeve.position.y=-0.2;G.add(sleeve);
+G.add(new THREE.Mesh(new THREE.CylinderGeometry(3.9,3.9,10.8,64),new THREE.MeshStandardMaterial({color:0x2a2d33,metalness:0.8,roughness:0.5})));
+G.add(lathe([[3.4,-5.75],[3.8,-5.7],[3.97,-5.55],[4,-5.4]],LIP));
+G.add(lathe([[4,5],[3.98,5.15],[3.88,5.27],[3.7,5.32]],LIP));
+G.add(lathe([[0,5.55],[3,5.55],[3.4,5.5],[3.62,5.38],[3.72,5.25]],AL));
+const seal=new THREE.Mesh(new THREE.CylinderGeometry(3.4,3.4,0.3,64),RUB);seal.position.y=-5.6;G.add(seal);
+
+/* K-klapan */
+const line=(len,x,z,a)=>{const b=new THREE.Mesh(new THREE.BoxGeometry(len,0.04,0.13),SCORE);b.position.set(x,5.56,z);b.rotation.y=a;G.add(b)};
+line(5,-1.2,0,Math.PI/2);line(3.44,0.2,1,-0.62);line(3.44,0.2,-1,0.62);
+
+/* oyoqlar: minus (qisqa) +z, plyus (uzun) -z */
+const lead=(len,z)=>{const l=new THREE.Mesh(new THREE.CylinderGeometry(0.25,0.25,len,16),TIN);l.position.set(0,-5.75-len/2,z);G.add(l)};
+lead(14,1.75);lead(15,-1.75);
+
+/* o'lchamga moslash */
+const bb=new THREE.Box3().setFromObject(G),sz=bb.getSize(new THREE.Vector3()),ct=bb.getCenter(new THREE.Vector3());
+const s=16/Math.max(sz.x,sz.y,sz.z);
+const H=new THREE.Group();H.scale.setScalar(s);H.position.copy(ct).multiplyScalar(-s);H.add(G);
+function label(n,t,k){
+ const c=document.createElement('canvas');c.width=512;c.height=128;const q=c.getContext('2d');
+ q.fillStyle='#e5322d';q.beginPath();q.arc(44,64,36,0,7);q.fill();
+ q.fillStyle='#fff';q.font='bold 44px Arial';q.textAlign='center';q.textBaseline='middle';q.fillText(n,44,66);
+ q.fillStyle='#ffd24a';q.textAlign='left';q.font='bold 40px Arial';q.fillText(t,92,66);
+ const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthTest:false}));
+ sp.scale.set(4*k,k,1);sp.renderOrder=9;sp.visible=false;return sp;
+}
+const notes=[[ "−","Minus (chiziq)",-9,-10,1.75],["+","Plyus (uzun)",9,-14,-1.75],["K","Klapan",0,9,0]].map(n=>{const sp=label(n[0],n[1],3);sp.position.set(n[2],n[3],n[4]);G.add(sp);return sp});
+const root=new THREE.Group();root.add(H);root.rotation.set(0.25,0.6,0);S.add(root);
+
+/* boshqaruv */
+let auto=true,drag=false,dist0=30,dist=30,pts={},pd=0,lx=0,ly=0,tgt=null;
+function fit(){const w=box.clientWidth,h=box.clientHeight;if(!w||!h)return;R.setSize(w,h);C.aspect=w/h;C.updateProjectionMatrix();dist0=16*1.3/(0.63*Math.min(1,C.aspect));dist=dist0;C.position.set(0,0,dist)}
+addEventListener('resize',fit);fit();
+const tabs=document.getElementById('tabs'),b1=document.getElementById('b1'),b2=document.getElementById('b2');
+[[0.15,2.51],[0.15,0],[1.45,0.6],[-1.4,0.6]].forEach(v=>{
+ const b=document.createElement('button');b.onclick=()=>{tgt={x:v[0],y:v[1]};auto=false;b1.classList.remove('on')};tabs.appendChild(b)});
+b1.onclick=()=>{auto=!auto;tgt=null;b1.classList.toggle('on',auto)};
+let lab=false;b2.onclick=()=>{lab=!lab;b2.classList.toggle('on',lab);notes.forEach(n=>n.visible=lab)};
+const el=R.domElement;
+el.addEventListener('pointerdown',e=>{el.setPointerCapture(e.pointerId);pts[e.pointerId]=e;drag=true;tgt=null;lx=e.clientX;ly=e.clientY});
+el.addEventListener('pointermove',e=>{
+ if(!pts[e.pointerId])return;pts[e.pointerId]=e;const k=Object.keys(pts);
+ if(k.length===2){const a=pts[k[0]],b=pts[k[1]],d=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);
+  if(pd)dist=Math.min(dist0*2,Math.max(dist0*0.35,dist*pd/d));pd=d;C.position.z=dist;return}
+ root.rotation.y+=(e.clientX-lx)*0.01;root.rotation.x+=(e.clientY-ly)*0.01;lx=e.clientX;ly=e.clientY});
+const up=e=>{delete pts[e.pointerId];pd=0;if(!Object.keys(pts).length)drag=false};
+el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
+el.addEventListener('wheel',e=>{e.preventDefault();dist=Math.min(dist0*2,Math.max(dist0*0.35,dist+e.deltaY*0.04));C.position.z=dist},{passive:false});
+const wrap=a=>((a+Math.PI)%(Math.PI*2)+Math.PI*2)%(Math.PI*2)-Math.PI;
+/* tillar */
+const T={
+uz:{h:"Elektrolit kondensator · 3D",t:"220 µF, 25 V (radial, Ø8 × 11,5 mm)",d:"Zaryad saqlaydi va shovqinni tekislaydi. Chiziqli tomon = minus, uzun oyoq = plyus. Teskari ulansa qizib, tepadagi K-klapan orqali yorilishi mumkin. Namunaviy o’lchamlar: oyoqlar oralig’i 3,5 mm, oyoq Ø0,5 mm.",v:["Yozuv","Minus tomon","Tepadan","Pastdan"],b1:"Avto-aylanish",b2:"Izohlar",n:["Minus (chiziq)","Plyus (uzun)","Klapan"]},
+ru:{h:"Электролитический конденсатор · 3D",t:"220 мкФ, 25 В (радиальный, Ø8 × 11,5 мм)",d:"Накапливает заряд и сглаживает помехи. Сторона с полосой — минус, длинная ножка — плюс. При обратном подключении нагревается и может вскрыться по K-клапану сверху. Типовые размеры: расстояние между ножками 3,5 мм, диаметр ножки 0,5 мм.",v:["Надпись","Сторона минуса","Сверху","Снизу"],b1:"Автовращение",b2:"Подписи",n:["Минус (полоса)","Плюс (длинная)","Клапан"]},
+en:{h:"Electrolytic capacitor · 3D",t:"220 µF, 25 V (radial, Ø8 × 11.5 mm)",d:"Stores charge and smooths out noise. The striped side is negative, the long leg is positive. Connected backwards, it overheats and can burst open through the K-shaped vent on top. Typical dimensions: 3.5 mm lead spacing, 0.5 mm lead diameter.",v:["Label","Minus side","Top","Bottom"],b1:"Auto-rotate",b2:"Labels",n:["Minus (stripe)","Plus (long leg)","Vent"]}};
+let lang="uz";
+try{const s=localStorage.getItem("lang");if(s&&T[s])lang=s;else{const n=(navigator.language||"").slice(0,2);if(T[n])lang=n}}catch(e){}
+const lg=document.getElementById("lang"),LK=["uz","ru","en"];
+LK.forEach(k=>{const b=document.createElement("button");b.textContent=k.toUpperCase();b.onclick=()=>{lang=k;try{localStorage.setItem("lang",k)}catch(e){}setLang()};lg.appendChild(b)});
+const NP=[["−",-9,-10,1.75],["+",9,-14,-1.75],["K",0,9,0]];
+function setLang(){
+ const L=T[lang];document.documentElement.lang=lang;document.title=L.h;
+ document.querySelector("h1").textContent=L.h;document.querySelector("#info b").textContent=L.t;document.querySelector("#info p").textContent=L.d;
+ [...tabs.children].forEach((b,i)=>b.textContent=L.v[i]);b1.textContent=L.b1;b2.textContent=L.b2;
+ [...lg.children].forEach((b,i)=>b.classList.toggle("on",LK[i]===lang));
+ notes.splice(0).forEach(n=>{G.remove(n);n.material.map.dispose();n.material.dispose()});
+ NP.forEach((n,i)=>{const sp=label(n[0],L.n[i],3);sp.position.set(n[1],n[2],n[3]);sp.visible=lab;G.add(sp);notes.push(sp)});
+}
+setLang();
+(function loop(){
+ requestAnimationFrame(loop);
+ if(tgt){root.rotation.x+=(tgt.x-root.rotation.x)*0.12;root.rotation.y+=wrap(tgt.y-root.rotation.y)*0.12}
+ else if(auto&&!drag)root.rotation.y+=0.006;
+ R.render(S,C);
+})();
+</script>
+</body>
+</html>
